@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Soulslike Action RPG Prototype</title>
+    <title>Action RPG Combat &amp; GAS Prototype</title>
     <link rel="stylesheet" href="project-styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -23,141 +23,113 @@
     <main class="project-detail">
         <div class="container">
             <header class="project-header">
-                <h1 class="project-title">3D Soulslike Action RPG Prototype</h1>
-                <p class="project-subtitle">Status: In Progress / Work in Progress (WIP)</p>
+                <h1 class="project-title">Action RPG Combat &amp; GAS Prototype</h1>
+                <p class="project-subtitle">Personal Indie Project — In Active Development</p>
                 <div class="project-tags">
                     <span class="tag">Unreal Engine 5</span>
                     <span class="tag">C++</span>
                     <span class="tag">Gameplay Ability System (GAS)</span>
-                    <span class="tag">Blueprints</span>
-                    <span class="tag">Two-Bone IK</span>
                     <span class="tag">Niagara VFX</span>
-                    <span class="tag">Blender</span>
+                    <span class="tag">Blueprints</span>
                 </div>
             </header>
-
-            <!-- Media Section: UE5 Gameplay & VFX Video Showcase -->
-            <section class="video-showcase-section">
-                <div class="showcase-grid">
-                    <article class="video-card">
-                        <div class="video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="ue5_phase_vfx.mp4" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                        <div class="video-card-body">
-                            <div class="video-card-meta">
-                                <span class="video-tag">Niagara VFX</span>
-                                <span class="video-tag">UE5 Locomotion</span>
-                            </div>
-                            <h3 class="video-card-title">Particle Dissolve &amp; Movement VFX</h3>
-                            <p class="video-card-note">Blue Niagara particle phase/vanish dissolve effect and locomotion
-                                in UE5.</p>
-                        </div>
-                    </article>
-
-                    <article class="video-card">
-                        <div class="video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="ue5_melee_combo.mp4" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                        <div class="video-card-body">
-                            <div class="video-card-meta">
-                                <span class="video-tag">GAS</span>
-                                <span class="video-tag">Ability HUD</span>
-                            </div>
-                            <h3 class="video-card-title">Melee Combo &amp; Ability HUD</h3>
-                            <p class="video-card-note">Weapon draw, combo slashes, health/stamina bars, and GAS ability
-                                cooldown states.</p>
-                        </div>
-                    </article>
-
-                    <article class="video-card">
-                        <div class="video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="ue5_magic_axe_combat.mp4" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                        <div class="video-card-body">
-                            <div class="video-card-meta">
-                                <span class="video-tag">C++ &amp; GAS</span>
-                                <span class="video-tag">Magic &amp; Heavy Axe</span>
-                            </div>
-                            <h3 class="video-card-title">Staff Projectiles, AoE Magic &amp; Heavy Axe</h3>
-                            <p class="video-card-note">Ranged staff bolts, ground sigil AoE detonation, and heavy melee
-                                knockdowns.</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
 
             <div class="project-content">
                 <section class="overview">
                     <h2>Project Overview</h2>
-                    <p>An in-progress 3D Soulslike Action RPG prototype built in Unreal Engine 5, combining a C++
-                        Gameplay Ability System (GAS) combat core with responsive traversal, adaptive enemy AI, and an
-                        Ancient Egyptian-themed modular environment. Designed around deliberate melee encounters,
-                        tight directional dodging, Niagara VFX feedback, and custom 3D weaponry created in Blender.</p>
+                    <p>A personal indie Unreal Engine 5 action RPG combat prototype built around C++ and the Gameplay
+                        Ability System (GAS). Actively developed from the ground up to engineer responsive dash movement,
+                        C++ attribute management with delayed stamina regeneration, weapon-swapping melee combo chaining
+                        synced to the ability HUD, and staff ranged/AoE magic paired with enemy hit and death
+                        reactions.</p>
                 </section>
 
                 <section class="technical-details">
-                    <h2>Core Architecture Breakdown</h2>
-                    <div class="tech-grid">
-                        <div class="tech-item">
-                            <h3>Melee &amp; Combo Architecture</h3>
+                    <h2>Technical Milestones &amp; Engineering Challenges</h2>
+                    <div class="milestone-list">
+                        <article class="milestone-card">
+                            <div class="milestone-header">
+                                <span class="milestone-number">Milestone 1</span>
+                                <h3>Dash Mechanic &amp; Niagara Trail Polish</h3>
+                            </div>
+                            <div class="milestone-video">
+                                <video controls muted loop playsinline preload="metadata">
+                                    <source src="./Dash.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
                             <ul>
-                                <li><strong>C++ Combo State Machine:</strong> Built a modular combo state machine in
-                                    Unreal Engine C++ integrated with GAS and Blueprints for responsive chained attacks
-                                    and ability transitions.</li>
-                                <li><strong>Dynamic Attack Token Management:</strong> Coordinated attacker slots and
-                                    combat pacing so multi-enemy encounters stay readable and tactical.</li>
-                                <li><strong>Hit Registration:</strong> Implemented accurate melee weapon trace and
-                                    frame-synced hit detection paired with Niagara VFX impact feedback.</li>
-                                <li><strong>Lock-On Camera Targeting:</strong> Engineered target-locking camera behavior
-                                    for smooth tracking and spatial awareness during 1v1 and group fights.</li>
-                                <li><strong>Directional Dodging:</strong> Added responsive directional dash and dodge
-                                    mechanics powered by C++ character classes and attribute sets.</li>
+                                <li><strong>C++ &amp; GAS Dash Ability:</strong> Implemented a responsive dash Gameplay
+                                    Ability in C++ paired with a blue Niagara particle trail synced to character
+                                    locomotion.</li>
+                                <li><strong>Niagara Trail Lifecycle Fix:</strong> Solved an infinite Niagara emitter
+                                    spawning issue by correcting emitter loop states and timing so the particle trail
+                                    cleanly fades out as soon as the dash ends.</li>
                             </ul>
-                        </div>
+                        </article>
 
-                        <div class="tech-item">
-                            <h3>Traversal &amp; Animation Systems</h3>
+                        <article class="milestone-card">
+                            <div class="milestone-header">
+                                <span class="milestone-number">Milestone 2</span>
+                                <h3>C++ Attribute Sets, Stamina Dash &amp; Environmental Zones</h3>
+                            </div>
                             <ul>
-                                <li><strong>Custom Rope-Climbing Mechanics:</strong> Implemented interactive rope
-                                    traversal driven by Two-Bone IK bone attachment for grounded hand and foot placement.
+                                <li><strong>Health &amp; Stamina Attribute Sets:</strong> Built core C++ GAS Attribute
+                                    Sets governing player Health and Stamina values with Gameplay Effect modifications.
                                 </li>
-                                <li><strong>Vaulting:</strong> Built dynamic obstacle vaulting to maintain fluid
-                                    movement across vertical combat spaces and ruins.</li>
-                                <li><strong>Ledge Navigation:</strong> Added ledge detection and traversal transitions
-                                    supporting exploration across multi-level architecture.</li>
+                                <li><strong>Stamina Cost, Cooldown &amp; Delayed Regen:</strong> Tied the dash ability to
+                                    stamina consumption and a cooldown timer, with automatic stamina regeneration kicking
+                                    in after a 2-second delay.</li>
+                                <li><strong>Red &amp; Green AoE Zones:</strong> Implemented environmental Red (damage over
+                                    time) and Green (healing) area-of-effect zones complete with SFX and FAB particle
+                                    feedback.</li>
                             </ul>
-                        </div>
+                        </article>
 
-                        <div class="tech-item">
-                            <h3>Enemy AI</h3>
+                        <article class="milestone-card">
+                            <div class="milestone-header">
+                                <span class="milestone-number">Milestone 3</span>
+                                <h3>Melee Combo Chaining, Weapon Swapping &amp; HUD Sync</h3>
+                            </div>
+                            <div class="milestone-video">
+                                <video controls muted loop playsinline preload="metadata">
+                                    <source src="./GA_S - Unreal Editor 2026-05-23 18-13-41.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
                             <ul>
-                                <li><strong>Adaptive Pressure Behavior Trees:</strong> Structured Behavior Trees that
-                                    adjust enemy spacing, approach, and offensive pressure dynamically based on player
-                                    state.</li>
-                                <li><strong>Token-Based Aggro Pacing:</strong> Regulated simultaneous enemy attacks using
-                                    combat tokens to preserve fair, skill-based Soulslike combat flow.</li>
-                            </ul>
-                        </div>
-
-                        <div class="tech-item">
-                            <h3>Environment &amp; Art</h3>
-                            <ul>
-                                <li><strong>Ancient Egyptian Modular Environment:</strong> Assembled a cohesive temple
-                                    and ruin combat arena using modular environment architecture in Unreal Engine 5.
+                                <li><strong>Equip/Sheathe &amp; Combo Chaining:</strong> Engineered C++ weapon equip and
+                                    sheathe logic alongside GAS multi-hit melee combo chaining, including seamless
+                                    transitions from dashing directly into attacks.</li>
+                                <li><strong>Real-Time Ability HUD Sync:</strong> Connected Health/Stamina bars and
+                                    ability slot cooldown states directly to active GAS attributes and gameplay tags.
                                 </li>
-                                <li><strong>Custom 3D Melee Weapon Assets:</strong> Modeled and integrated custom melee
-                                    weapons in Blender, including Khopesh blades and runic axes.</li>
+                                <li><strong>Montage &amp; Mesh Bug Resolution:</strong> Eliminated animation montage
+                                    clashing and weapon mesh-sticking bugs during weapon swaps by synchronizing Animation
+                                    Notifies with C++ state management.</li>
                             </ul>
-                        </div>
+                        </article>
+
+                        <article class="milestone-card">
+                            <div class="milestone-header">
+                                <span class="milestone-number">Milestone 4</span>
+                                <h3>Staff Ranged/AoE Abilities &amp; Enemy Hit/Death Reactions</h3>
+                            </div>
+                            <div class="milestone-video">
+                                <video controls muted loop playsinline preload="metadata">
+                                    <source src="./GA_S - Unreal Editor 2026-06-16 00-14-43_1.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <ul>
+                                <li><strong>Staff Ranged &amp; Crowd-Control AoE:</strong> Built a staff weapon loadout
+                                    supporting targeted ranged projectiles and a high-impact crowd-control AoE attack
+                                    with ground detonation VFX.</li>
+                                <li><strong>Synchronized Enemy Reactions:</strong> Integrated enemy hit reactions and
+                                    death states across C++, GAS gameplay effects, animation montages, and Niagara VFX.
+                                </li>
+                            </ul>
+                        </article>
                     </div>
                 </section>
             </div>

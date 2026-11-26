@@ -229,6 +229,7 @@ if (menuToggle) {
   if (!showcaseVideos.length) return;
 
   showcaseVideos.forEach((video) => {
+    if (video.hasAttribute('controls')) return;
     video.controls = false;
     video.addEventListener('click', () => {
       if (video.paused) {

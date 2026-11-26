@@ -362,3 +362,79 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Technical Milestone Cards */
+.milestone-list {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.milestone-card {
+    padding: 1.75rem;
+    background: rgba(56, 178, 172, 0.05);
+    border: 1px solid rgba(56, 178, 172, 0.22);
+    border-radius: 14px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.milestone-card:hover {
+    background: rgba(56, 178, 172, 0.09);
+    border-color: rgba(56, 178, 172, 0.45);
+}
+
+.milestone-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.milestone-number {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.2rem 0.7rem;
+    background: rgba(56, 178, 172, 0.14);
+    border: 1px solid rgba(56, 178, 172, 0.35);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4fd1c7;
+    letter-spacing: 0.02em;
+}
+
+.milestone-header h3 {
+    color: #e2e8f0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.milestone-video {
+    margin-bottom: 1.35rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #090d1a;
+    border: 1px solid rgba(56, 178, 172, 0.2);
+}
+
+.milestone-video video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: contain;
+    background: #090d1a;
+}
+
+.milestone-card ul li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .milestone-card {
+        padding: 1.25rem;
+    }
+
+    .milestone-header h3 {
+        font-size: 1.15rem;
+    }
+}
