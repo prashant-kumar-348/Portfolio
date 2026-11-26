@@ -58,8 +58,10 @@ function typeWriter(element, text, speed = 100) {
 // Initialize typing effect when page loads
 window.addEventListener('load', () => {
     const nameElement = document.querySelector('.name');
-    const originalText = nameElement.textContent;
-    typeWriter(nameElement, originalText, 80);
+    if (nameElement) {
+        const originalText = nameElement.textContent;
+        typeWriter(nameElement, originalText, 80);
+    }
 });
 
 // Add particle effect background
@@ -221,5 +223,118 @@ if (menuToggle) {
   });
 })();
 
+// UE5 Video Showcase Cards: click to pause/resume cleanly without player controls
+(function initShowcaseVideos() {
+  const showcaseVideos = document.querySelectorAll('.video-card video');
+  if (!showcaseVideos.length) return;
 
+  showcaseVideos.forEach((video) => {
+    video.controls = false;
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+  });
+})();
 
+// Combined multi-clip highlight reel for featured project card front display
+(function initProjectReels() {
+  const reels = document.querySelectorAll('.project-image.project-reel');
+  if (!reels.length) return;
+
+  reels.forEach((reel) => {
+    const videos = Array.from(reel.querySelectorAll('video'));
+    if (videos.length < 2) return;
+
+    let currentIndex = 0;
+    let isSwitching = false;
+
+    function getClipBounds(video) {
+      const start = parseFloat(video.dataset.start);
+      const end = parseFloat(video.dataset.end);
+      return {
+        start: Number.isFinite(start) ? start : 0,
+        end: Number.isFinite(end) ? end : null,
+      };
+    }
+
+    function seekToStart(video, start) {
+      if (video.readyState >= 1) {
+        video.currentTime = start;
+      } else {
+        video.addEventListener(
+          'loadedmetadata',
+          () => {
+            video.currentTime = start;
+          },
+          { once: true }
+        );
+      }
+    }
+
+    function prepareUpcoming(video) {
+      if (!video) return;
+      if (video.preload !== 'auto') {
+        video.preload = 'auto';
+      }
+      const { start } = getClipBounds(video);
+      seekToStart(video, start);
+    }
+
+    function activateClip(index) {
+      isSwitching = true;
+      const prevVideo = videos[currentIndex];
+      currentIndex = index % videos.length;
+      const nextVideo = videos[currentIndex];
+      const upcomingVideo = videos[(currentIndex + 1) % videos.length];
+      const { start } = getClipBounds(nextVideo);
+
+      seekToStart(nextVideo, start);
+
+      videos.forEach((v, i) => {
+        v.classList.toggle('is-active', i === currentIndex);
+      });
+
+      prepareUpcoming(upcomingVideo);
+
+      const playPromise = nextVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+
+      if (prevVideo && prevVideo !== nextVideo && !prevVideo.paused) {
+        prevVideo.pause();
+      }
+
+      isSwitching = false;
+    }
+
+    videos.forEach((video, index) => {
+      const { end } = getClipBounds(video);
+
+      video.addEventListener('timeupdate', () => {
+        if (index !== currentIndex || isSwitching || end === null) return;
+        if (video.currentTime >= end) {
+          activateClip(index + 1);
+        }
+      });
+
+      video.addEventListener('ended', () => {
+        if (index === currentIndex && !isSwitching) {
+          activateClip(index + 1);
+        }
+      });
+
+      video.addEventListener('error', () => {
+        if (index === currentIndex && !isSwitching) {
+          activateClip(index + 1);
+        }
+      });
+    });
+
+    activateClip(0);
+  });
+})();

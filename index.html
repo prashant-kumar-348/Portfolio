@@ -78,6 +78,39 @@
                 <h2 class="section-title">Game Projects</h2>
                 <div class="projects-grid">
                     <!-- Project 1 -->
+                    <!-- Featured Project (WIP) -->
+                    <div class="project-card" onclick="navigateToProject('SoulslikeCombat.html')">
+                        <div class="project-image project-reel">
+                            <video class="is-active" autoplay muted playsinline preload="auto" data-start="1.5" data-end="6">
+                                <source src="ue5_phase_vfx.mp4" type="video/mp4">
+                            </video>
+                            <video muted playsinline preload="metadata" data-start="12" data-end="16.5">
+                                <source src="ue5_melee_combo.mp4" type="video/mp4">
+                            </video>
+                            <video muted playsinline preload="metadata" data-start="12.5" data-end="17">
+                                <source src="ue5_magic_axe_combat.mp4" type="video/mp4">
+                            </video>
+                            <div class="project-overlay">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">3D Soulslike Action RPG Prototype <span class="badge-wip">(In Progress)</span></h3>
+                            <p class="project-description">An active Unreal Engine 5 Soulslike prototype built with C++
+                                and the Gameplay Ability System (GAS), featuring a modular melee combo state machine,
+                                token-paced enemy AI, lock-on targeting, directional dodging, and custom Two-Bone IK
+                                rope-climbing and traversal systems.</p>
+                            <div class="tech-tags">
+                                <span class="tag">Unreal Engine 5</span>
+                                <span class="tag">C++</span>
+                                <span class="tag">GAS</span>
+                                <span class="tag">Two-Bone IK</span>
+                                <span class="tag">Blender</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 1 -->
                     <div class="project-card" onclick="navigateToProject('Sudden.html')">
                         <div class="project-image">
                             <video autoplay muted loop playsinline>
@@ -169,6 +202,68 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- UE5 Prototype Gameplay Videos -->
+                <div class="showcase-block" id="ue5-showcase">
+                    <div class="showcase-header">
+                        <h3 class="showcase-heading">UE5 Combat &amp; VFX Showcase <span class="badge-wip">(In Progress)</span></h3>
+                        <p class="showcase-subtitle">Gameplay captures from the Unreal Engine 5 Soulslike Action RPG prototype.</p>
+                    </div>
+                    <div class="showcase-grid">
+                        <article class="video-card">
+                            <div class="video-container">
+                                <video autoplay muted loop playsinline>
+                                    <source src="ue5_phase_vfx.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="video-card-body">
+                                <div class="video-card-meta">
+                                    <span class="video-tag">Niagara VFX</span>
+                                    <span class="video-tag">UE5 Locomotion</span>
+                                </div>
+                                <h4 class="video-card-title">Particle Dissolve &amp; Movement VFX</h4>
+                                <p class="video-card-note">Blue Niagara particle phase/vanish dissolve effect synced with directional dash and third-person locomotion in UE5.</p>
+                            </div>
+                        </article>
+
+                        <article class="video-card">
+                            <div class="video-container">
+                                <video autoplay muted loop playsinline>
+                                    <source src="ue5_melee_combo.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="video-card-body">
+                                <div class="video-card-meta">
+                                    <span class="video-tag">GAS</span>
+                                    <span class="video-tag">Combo State Machine</span>
+                                </div>
+                                <h4 class="video-card-title">Melee Combo &amp; Ability HUD</h4>
+                                <p class="video-card-note">Weapon draw transitions, chained melee combo slashes, real-time health/stamina bars, and GAS ability cooldown states.</p>
+                            </div>
+                        </article>
+
+                        <article class="video-card">
+                            <div class="video-container">
+                                <video autoplay muted loop playsinline>
+                                    <source src="ue5_magic_axe_combat.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="video-card-body">
+                                <div class="video-card-meta">
+                                    <span class="video-tag">C++ &amp; GAS</span>
+                                    <span class="video-tag">Magic &amp; Heavy Melee</span>
+                                </div>
+                                <h4 class="video-card-title">Staff Projectiles, AoE Magic &amp; Heavy Axe</h4>
+                                <p class="video-card-note">Ranged staff projectile bolts, ground sigil AoE detonation with cooldown UI, and heavy axe melee knockdowns.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- 3D Models Section -->

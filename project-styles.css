@@ -276,3 +276,89 @@ body {
     height: auto;
     border-radius: 20px;
 }
+
+
+/* Responsive UE5 Video Showcase Cards */
+.video-showcase-section {
+    margin-bottom: 3.5rem;
+}
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.video-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(56, 178, 172, 0.22);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card:hover,
+.video-card.is-playing {
+    transform: translateY(-4px);
+    border-color: rgba(56, 178, 172, 0.55);
+    box-shadow: 0 16px 32px rgba(56, 178, 172, 0.2);
+}
+
+.video-container {
+    background: #090d1a;
+    border-bottom: 1px solid rgba(56, 178, 172, 0.15);
+}
+
+.video-container video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: contain;
+    background: #090d1a;
+}
+
+.video-card-body {
+    padding: 1.25rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.video-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.video-tag {
+    padding: 0.2rem 0.65rem;
+    background: rgba(56, 178, 172, 0.1);
+    border: 1px solid rgba(56, 178, 172, 0.3);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: #38b2ac;
+    font-weight: 500;
+}
+
+.video-card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.35;
+}
+
+.video-card-note {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
+}

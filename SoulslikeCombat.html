@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Soulslike Action RPG Prototype</title>
+    <link rel="stylesheet" href="project-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Portfolio
+            </a>
+        </div>
+    </nav>
+
+    <main class="project-detail">
+        <div class="container">
+            <header class="project-header">
+                <h1 class="project-title">3D Soulslike Action RPG Prototype</h1>
+                <p class="project-subtitle">Status: In Progress / Work in Progress (WIP)</p>
+                <div class="project-tags">
+                    <span class="tag">Unreal Engine 5</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Gameplay Ability System (GAS)</span>
+                    <span class="tag">Blueprints</span>
+                    <span class="tag">Two-Bone IK</span>
+                    <span class="tag">Niagara VFX</span>
+                    <span class="tag">Blender</span>
+                </div>
+            </header>
+
+            <!-- Media Section: UE5 Gameplay & VFX Video Showcase -->
+            <section class="video-showcase-section">
+                <div class="showcase-grid">
+                    <article class="video-card">
+                        <div class="video-container">
+                            <video autoplay muted loop playsinline>
+                                <source src="ue5_phase_vfx.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-meta">
+                                <span class="video-tag">Niagara VFX</span>
+                                <span class="video-tag">UE5 Locomotion</span>
+                            </div>
+                            <h3 class="video-card-title">Particle Dissolve &amp; Movement VFX</h3>
+                            <p class="video-card-note">Blue Niagara particle phase/vanish dissolve effect and locomotion
+                                in UE5.</p>
+                        </div>
+                    </article>
+
+                    <article class="video-card">
+                        <div class="video-container">
+                            <video autoplay muted loop playsinline>
+                                <source src="ue5_melee_combo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-meta">
+                                <span class="video-tag">GAS</span>
+                                <span class="video-tag">Ability HUD</span>
+                            </div>
+                            <h3 class="video-card-title">Melee Combo &amp; Ability HUD</h3>
+                            <p class="video-card-note">Weapon draw, combo slashes, health/stamina bars, and GAS ability
+                                cooldown states.</p>
+                        </div>
+                    </article>
+
+                    <article class="video-card">
+                        <div class="video-container">
+                            <video autoplay muted loop playsinline>
+                                <source src="ue5_magic_axe_combat.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-meta">
+                                <span class="video-tag">C++ &amp; GAS</span>
+                                <span class="video-tag">Magic &amp; Heavy Axe</span>
+                            </div>
+                            <h3 class="video-card-title">Staff Projectiles, AoE Magic &amp; Heavy Axe</h3>
+                            <p class="video-card-note">Ranged staff bolts, ground sigil AoE detonation, and heavy melee
+                                knockdowns.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <div class="project-content">
+                <section class="overview">
+                    <h2>Project Overview</h2>
+                    <p>An in-progress 3D Soulslike Action RPG prototype built in Unreal Engine 5, combining a C++
+                        Gameplay Ability System (GAS) combat core with responsive traversal, adaptive enemy AI, and an
+                        Ancient Egyptian-themed modular environment. Designed around deliberate melee encounters,
+                        tight directional dodging, Niagara VFX feedback, and custom 3D weaponry created in Blender.</p>
+                </section>
+
+                <section class="technical-details">
+                    <h2>Core Architecture Breakdown</h2>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <h3>Melee &amp; Combo Architecture</h3>
+                            <ul>
+                                <li><strong>C++ Combo State Machine:</strong> Built a modular combo state machine in
+                                    Unreal Engine C++ integrated with GAS and Blueprints for responsive chained attacks
+                                    and ability transitions.</li>
+                                <li><strong>Dynamic Attack Token Management:</strong> Coordinated attacker slots and
+                                    combat pacing so multi-enemy encounters stay readable and tactical.</li>
+                                <li><strong>Hit Registration:</strong> Implemented accurate melee weapon trace and
+                                    frame-synced hit detection paired with Niagara VFX impact feedback.</li>
+                                <li><strong>Lock-On Camera Targeting:</strong> Engineered target-locking camera behavior
+                                    for smooth tracking and spatial awareness during 1v1 and group fights.</li>
+                                <li><strong>Directional Dodging:</strong> Added responsive directional dash and dodge
+                                    mechanics powered by C++ character classes and attribute sets.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tech-item">
+                            <h3>Traversal &amp; Animation Systems</h3>
+                            <ul>
+                                <li><strong>Custom Rope-Climbing Mechanics:</strong> Implemented interactive rope
+                                    traversal driven by Two-Bone IK bone attachment for grounded hand and foot placement.
+                                </li>
+                                <li><strong>Vaulting:</strong> Built dynamic obstacle vaulting to maintain fluid
+                                    movement across vertical combat spaces and ruins.</li>
+                                <li><strong>Ledge Navigation:</strong> Added ledge detection and traversal transitions
+                                    supporting exploration across multi-level architecture.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tech-item">
+                            <h3>Enemy AI</h3>
+                            <ul>
+                                <li><strong>Adaptive Pressure Behavior Trees:</strong> Structured Behavior Trees that
+                                    adjust enemy spacing, approach, and offensive pressure dynamically based on player
+                                    state.</li>
+                                <li><strong>Token-Based Aggro Pacing:</strong> Regulated simultaneous enemy attacks using
+                                    combat tokens to preserve fair, skill-based Soulslike combat flow.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tech-item">
+                            <h3>Environment &amp; Art</h3>
+                            <ul>
+                                <li><strong>Ancient Egyptian Modular Environment:</strong> Assembled a cohesive temple
+                                    and ruin combat arena using modular environment architecture in Unreal Engine 5.
+                                </li>
+                                <li><strong>Custom 3D Melee Weapon Assets:</strong> Modeled and integrated custom melee
+                                    weapons in Blender, including Khopesh blades and runic axes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
