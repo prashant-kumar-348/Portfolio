@@ -339,3 +339,44 @@ if (menuToggle) {
     activateClip(0);
   });
 })();
+
+// Milestone videos: continuous autoplay with single-button sound toggle
+(function initMilestoneSoundButtons() {
+  const containers = document.querySelectorAll('.milestone-video');
+  if (!containers.length) return;
+
+  function setSoundState(container, unmuted) {
+    const video = container.querySelector('video');
+    const btn = container.querySelector('.video-sound-btn');
+    const icon = btn ? btn.querySelector('i') : null;
+    if (!video || !btn) return;
+
+    video.muted = !unmuted;
+    btn.setAttribute('aria-pressed', String(unmuted));
+    btn.classList.toggle('is-unmuted', unmuted);
+    if (icon) {
+      icon.className = unmuted ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+    }
+  }
+
+  containers.forEach((container) => {
+    const video = container.querySelector('video');
+    const btn = container.querySelector('.video-sound-btn');
+    if (!video || !btn) return;
+
+    video.controls = false;
+
+    btn.addEventListener('click', () => {
+      const willUnmute = video.muted;
+      if (willUnmute) {
+        containers.forEach((other) => {
+          if (other !== container) setSoundState(other, false);
+        });
+      }
+      setSoundState(container, willUnmute);
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+  });
+})();
