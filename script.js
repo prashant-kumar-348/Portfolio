@@ -4,7 +4,11 @@ function navigateToProject(projectUrl) {
     event.currentTarget.style.transform = 'scale(0.98)';
     
     setTimeout(() => {
-        window.location.href = projectUrl;
+        if (typeof window.navigateWithLoader === 'function') {
+            window.navigateWithLoader(projectUrl);
+        } else {
+            window.location.href = projectUrl;
+        }
     }, 150);
 }
 

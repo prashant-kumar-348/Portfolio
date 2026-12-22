@@ -1,0 +1,340 @@
+/* Top-Down Dodge Muscle Car <-> Articulated Transformer Loader & Transitions */
+#game-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: radial-gradient(circle at center, #16213e 0%, #0f0f23 72%, #090b18 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    user-select: none;
+}
+
+#game-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-stage {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-track-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.track-progress {
+    transform: rotate(-90deg);
+    transform-origin: 140px 140px;
+    transition: stroke-dashoffset 0.12s linear, opacity 0.35s ease;
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+}
+
+.track-dashes {
+    animation: trackDashSpin 10s linear infinite;
+    transform-origin: 140px 140px;
+}
+
+@keyframes trackDashSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+}
+
+.transform-burst {
+    position: absolute;
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    border: 2px solid #fbbf24;
+    opacity: 0;
+    transform: scale(0.35);
+    pointer-events: none;
+}
+
+#game-loader.is-bursting .transform-burst {
+    animation: mechBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mechBurst {
+    0% {
+        opacity: 0.95;
+        transform: scale(0.35);
+        box-shadow: 0 0 26px rgba(251, 191, 36, 0.85), inset 0 0 18px rgba(56, 178, 172, 0.6);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.95);
+        box-shadow: 0 0 42px rgba(56, 178, 172, 0);
+    }
+}
+
+/* Orbiting Dodge car -> Centered Transformer */
+.mech-orbit {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#game-loader.is-driving .mech-orbit {
+    animation: carOrbit 1.3s linear infinite;
+}
+
+@keyframes carOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.mech-carrier {
+    position: relative;
+    width: 140px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-98px);
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#game-loader.is-centered .mech-carrier,
+#game-loader.is-robot .mech-carrier {
+    transform: translateY(-2px) scale(0.78);
+}
+
+/* Speed exhaust trail behind rear bumper when driving clockwise */
+.car-exhaust-trail {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 30px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(0, 245, 255, 0) 0%, rgba(251, 191, 36, 0.85) 55%, #ffffff 100%);
+    opacity: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#game-loader.is-driving .car-exhaust-trail {
+    opacity: 0.92;
+    animation: exhaustPulse 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes exhaustPulse {
+    from { transform: translateY(-50%) scaleX(0.75); opacity: 0.65; }
+    to { transform: translateY(-50%) scaleX(1.25); opacity: 1; }
+}
+
+/* Robotic Inner Skeleton */
+.mech-skeleton {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    opacity: 0;
+    transform: scale(0.22);
+    transition: opacity 0.26s ease, transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+}
+
+#game-loader.is-robot .mech-skeleton {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.skel-part {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.3s ease;
+}
+
+.skel-head {
+    transform: translateY(22px) scale(0.4);
+    opacity: 0;
+}
+
+.skel-arm-l { transform: translateX(18px) scale(0.5); }
+.skel-arm-r { transform: translateX(-18px) scale(0.5); }
+.skel-shoulder-l { transform: translate(16px, 12px) scale(0.45); }
+.skel-shoulder-r { transform: translate(-16px, 12px) scale(0.45); }
+.skel-leg-l { transform: translateY(-24px) scale(0.5); }
+.skel-leg-r { transform: translateY(-24px) scale(0.5); }
+
+#game-loader.is-robot .skel-head {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+#game-loader.is-robot .skel-arm-l,
+#game-loader.is-robot .skel-arm-r,
+#game-loader.is-robot .skel-shoulder-l,
+#game-loader.is-robot .skel-shoulder-r,
+#game-loader.is-robot .skel-leg-l,
+#game-loader.is-robot .skel-leg-r {
+    transform: translate(0, 0) scale(1);
+}
+
+#game-loader.is-robot .mech-eye {
+    animation: eyeGlow 1.4s ease-in-out infinite;
+}
+
+@keyframes eyeGlow {
+    0%, 100% { filter: drop-shadow(0 0 4px #38bdf8); }
+    50% { filter: drop-shadow(0 0 10px #00f5ff); }
+}
+
+/* Real Top-Down Dodge Car Rig (natively faces UP; rotated 90deg clockwise along track) */
+.car-rig {
+    position: relative;
+    width: 38px;
+    height: 94px;
+    transform: rotate(90deg) scale(1);
+    transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.64, 1);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.68));
+}
+
+#game-loader.is-centered .car-rig {
+    transform: rotate(0deg) scale(1.22);
+}
+
+#game-loader.is-robot .car-rig {
+    transform: rotate(0deg) scale(1.28);
+}
+
+.car-slice {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    transition:
+        transform 0.58s cubic-bezier(0.34, 1.38, 0.64, 1),
+        opacity 0.3s ease;
+}
+
+/* Car mode: exact seamless tiling of all real Dodge car slices */
+.part-fender-fl { clip-path: inset(0% 74% 68% 0%); }
+.part-hood-chest { clip-path: inset(0% 24% 68% 24%); }
+.part-fender-fr { clip-path: inset(0% 0% 68% 74%); }
+.part-door-l { clip-path: inset(30% 72% 25% 0%); }
+.part-roof { clip-path: inset(30% 26% 25% 26%); }
+.part-door-r { clip-path: inset(30% 0% 25% 72%); }
+.part-rear-l { clip-path: inset(73% 49% 0% 0%); }
+.part-rear-r { clip-path: inset(73% 0% 0% 49%); }
+
+/* Transformer mode: real car parts physically unfold onto chest, shoulders, wings & shins */
+#game-loader.is-robot .part-hood-chest {
+    transform: translateY(2px) scale(1.95, 0.72);
+}
+
+#game-loader.is-robot .part-fender-fl {
+    transform: translate(-16px, -2px) rotate(-14deg) scale(1.35, 0.95);
+}
+
+#game-loader.is-robot .part-fender-fr {
+    transform: translate(16px, -2px) rotate(14deg) scale(1.35, 0.95);
+}
+
+#game-loader.is-robot .part-door-l {
+    transform: translate(-18px, -44px) rotate(-50deg) scale(1.35, 1.05);
+}
+
+#game-loader.is-robot .part-door-r {
+    transform: translate(18px, -44px) rotate(50deg) scale(1.35, 1.05);
+}
+
+#game-loader.is-robot .part-roof {
+    transform: translateY(-20px) scale(0.75, 0.4);
+    opacity: 0;
+}
+
+#game-loader.is-robot .part-rear-l {
+    transform: translate(-6px, 13px) rotate(4deg) scale(1.12, 1.28);
+}
+
+#game-loader.is-robot .part-rear-r {
+    transform: translate(6px, 13px) rotate(-4deg) scale(1.12, 1.28);
+}
+
+/* HUD text below track */
+.loader-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    transition: opacity 0.25s ease;
+}
+
+#game-loader.is-robot .loader-hud {
+    opacity: 0;
+}
+
+.loader-status {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fbbf24;
+}
+
+.loader-percent {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+    .loader-stage {
+        width: 236px;
+        height: 236px;
+    }
+
+    .mech-carrier {
+        transform: translateY(-82px);
+    }
+
+    .car-rig {
+        width: 32px;
+        height: 79px;
+    }
+
+    #game-loader.is-centered .mech-carrier,
+    #game-loader.is-robot .mech-carrier {
+        transform: translateY(-2px) scale(0.68);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mech-carrier,
+    .car-rig,
+    .car-slice,
+    .mech-skeleton,
+    .skel-part,
+    #game-loader {
+        transition-duration: 0.15s !important;
+        animation-duration: 0.15s !important;
+    }
+}
